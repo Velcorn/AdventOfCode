@@ -1,3 +1,4 @@
+from collections import Counter
 from itertools import pairwise
 from pathlib import Path
 
@@ -13,9 +14,20 @@ def distance(a, b):
     return (COLORS.index(b) - COLORS.index(a) - 1) % len(COLORS) + 1
 
 
-# Part One: Total distance traveled by the robot
-total_distance = sum(distance(a, b) for a, b in pairwise("r" + program))
-print(f"Part One: {total_distance}")
+def total_distance(seq):
+    return sum(distance(a, b) for a, b in pairwise("r" + seq))
 
-# Part Two: Total distance traveled by the robot after rearranging program
-#
+
+# Part One: Total distance traveled by the robot
+print(f"Part One: {total_distance(program)}")
+
+# Part Two: Start with all rs, then repeatedly append all of the remaining
+# color furthest from the current one, until none are left.
+remaining = Counter(program)
+current = "r"
+rearranged = "r" * remaining.pop("r", 0)
+while remaining:
+    current = max(remaining, key=lambda c: distance(current, c))
+    rearranged += current * remaining.pop(current)
+
+print(f"Part Two: {total_distance(rearranged)}")
