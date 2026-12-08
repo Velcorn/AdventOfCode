@@ -1,4 +1,4 @@
-jsonpointer==2.1
-networkx==3.4.2
-setuptools==69.5.1
-wheel==0.43.0
+graphviz==0.21
+    # via adventofcode
+networkx==3.6
+    # via adventofcode
