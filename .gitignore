@@ -2,3 +2,4 @@
 .venv
 venv
 *input.txt
+*.egg-info
