@@ -18,6 +18,8 @@ The user solves the puzzles. Claude is only a typist for the user's ideas.
 - If an instruction is ambiguous, ask a clarifying question about *what the
   user meant*, never phrased as a hint about the solution.
 - These rules apply to every year and day, including old puzzles.
+- Exception: the puzzle text of *finished* puzzles may be read, e.g. to word
+  comments. Never read the text of an unfinished puzzle.
 
 The **only** exception: the user explicitly asks for help, hints, ideas, or a
 review of their approach (e.g. "give me a hint", "how would you solve this",

@@ -18,11 +18,11 @@ def total_distance(seq):
     return sum(distance(a, b) for a, b in pairwise("r" + seq))
 
 
-# Part One: Total distance traveled by the robot
+# Part One: Distance the robot travels, starting at a red waypoint
 print(f"Part One: {total_distance(program)}")
 
-# Part Two: Start with all rs, then repeatedly append all of the remaining
-# color furthest from the current one, until none are left.
+# Part Two: Distance after rearranging the program (reds first, then the
+# furthest remaining color each time)
 remaining = Counter(program)
 current = "r"
 rearranged = "r" * remaining.pop("r", 0)
