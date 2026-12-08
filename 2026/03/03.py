@@ -17,8 +17,10 @@ for window_size in range(2, size + 1):
             # repeats it, so stop at window_size - 2.
             for rotation in range(window_size - 1):
                 if (
-                    grid[top][left + rotation] == grid[top + rotation][right]
-                    == grid[bottom][right - rotation] == grid[bottom - rotation][left] == "#"
+                    grid[top][left + rotation] == "#"  # top edge
+                    and grid[top + rotation][right] == "#"  # right edge
+                    and grid[bottom][right - rotation] == "#"  # bottom edge
+                    and grid[bottom - rotation][left] == "#"  # left edge
                 ):
                     all_squares += 1
                     if rotation == 0:
